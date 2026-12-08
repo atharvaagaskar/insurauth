@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>insurauth</title>
+<meta name="description" content="Accelerating prior authorization.">
+<style>
+  :root {
+    --paper: #f4f0e6;
+    --ink: #1c1b18;
+    --rule: #1c1b18;
+    --accent: #b8431f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 40px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 14px;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+  }
+  header .name { font-weight: bold; }
+  header .name span { color: var(--accent); }
+  header .site { font-style: italic; }
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  h1 {
+    font-weight: normal;
+    font-size: clamp(44px, 9.5vw, 150px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    max-width: 12ch;
+  }
+  h1 em { color: var(--accent); }
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+  }
+  @media (max-width: 600px) {
+    body { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="name">insur<span>auth</span></div>
+    <div class="site">insurauth.com</div>
+  </header>
+  <main>
+    <h1>Accelerating prior <em>authorization.</em></h1>
+  </main>
+  <footer>
+    <span>&copy; 2026 insurauth</span>
+    <span>Coming soon</span>
+  </footer>
+</body>
+</html>
