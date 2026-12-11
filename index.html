@@ -7,14 +7,17 @@
 <meta name="description" content="Accelerating prior authorization.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --cream: #f4f0e6;
+    --tone: #e9e2d1;
     --ink: #1c1b18;
     --orange: #b8431f;
-    --muted: #5a574f;
+    --muted: #6b675d;
+    --rule: rgba(28, 27, 24, .14);
     --pad: 40px;
+    --ease: cubic-bezier(.2, .7, .1, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: var(--cream); }
@@ -26,7 +29,7 @@
     overflow-x: hidden;
   }
 
-  /* ---------- hero ---------- */
+  /* ================= hero (unchanged) ================= */
   .hero {
     height: 100vh;
     height: 100svh;
@@ -43,132 +46,185 @@
     letter-spacing: -0.035em;
   }
   h1 .mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-  h1 .line { display: block; white-space: nowrap; animation: rise 1s cubic-bezier(.2,.7,.1,1) both; }
+  h1 .line { display: block; white-space: nowrap; animation: rise 1s var(--ease) both; }
   h1 .l1 { transform: translateX(calc(var(--p) * -6vw)); }
   h1 .l2 { color: var(--orange); transform: translateX(calc(var(--p) * 6vw)); }
   h1 .l2 .line { animation-delay: .12s; }
   @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
 
-  /* ---------- shared ---------- */
-  section { padding: 12vh var(--pad); }
+  /* ================= shared ================= */
+  section { padding: 0 var(--pad); }
+  .head {
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+  }
   .label {
-    font-size: 15px;
-    letter-spacing: 0.08em;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .1em;
     text-transform: uppercase;
     color: var(--orange);
-    margin-bottom: 6vh;
-    display: flex;
-    gap: 14px;
-    align-items: center;
   }
-  .label::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
 
-  /* ---------- services: words fill in as you scroll ---------- */
-  .row {
-    --r: 0;
+  /* reveal on enter */
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+  .rv.in { opacity: 1; transform: none; }
+
+  /* ================= services ================= */
+  .services .head {
     display: grid;
-    grid-template-columns: 70px 1fr;
-    gap: 0 12px;
-    padding: 4vh 0;
-    border-top: 1px solid rgba(28,27,24,.18);
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    margin-bottom: 11vh;
   }
-  .row:last-child { border-bottom: 1px solid rgba(28,27,24,.18); }
-  .row .n {
-    font-size: 17px;
-    padding-top: 1.1em;
-    color: var(--orange);
+  .intro {
+    font-size: clamp(24px, 2.5vw, 38px);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    max-width: 20em;
   }
-  .row h2 {
-    font-weight: 600;
-    font-size: clamp(34px, 7vw, 112px);
-    line-height: 1.08;
-    letter-spacing: -0.035em;
-    padding-bottom: .06em;
-    color: transparent;
-    -webkit-background-clip: text;
-            background-clip: text;
-    background-image: linear-gradient(90deg,
-      var(--ink) calc(var(--r) * 115% - 15%),
-      rgba(28,27,24,.14) calc(var(--r) * 115%));
+  .steps {
+    --t: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 32px;
   }
-  .row p {
-    grid-column: 2;
-    margin-top: 1.4vh;
-    max-width: 34em;
-    font-size: clamp(16px, 1.35vw, 20px);
-    line-height: 1.5;
+  .track {
+    position: absolute;
+    top: 5px; left: 0; right: 0;
+    height: 1px;
+    background: var(--rule);
+  }
+  .fill {
+    position: absolute;
+    inset: -0.5px;
+    background: var(--orange);
+    transform-origin: left center;
+    transform: scaleX(var(--t));
+  }
+  .step { position: relative; padding-top: 44px; }
+  .dot {
+    position: absolute;
+    top: 0; left: 0;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid rgba(28, 27, 24, .35);
+    transition: background .35s, border-color .35s, box-shadow .35s;
+  }
+  .step.on .dot {
+    background: var(--orange);
+    border-color: var(--orange);
+    box-shadow: 0 0 0 6px rgba(184, 67, 31, .14);
+  }
+  .step .n {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .06em;
     color: var(--muted);
-    opacity: calc(var(--r) * var(--r));
-    transform: translateY(calc((1 - var(--r)) * 12px));
+    margin-bottom: 16px;
+    transition: color .35s;
+  }
+  .step.on .n { color: var(--orange); }
+  .step h3 {
+    font-size: clamp(22px, 1.9vw, 30px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .step p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 22em;
   }
 
-  /* ---------- team ---------- */
-  .team { text-align: center; }
-  .team .label { justify-content: center; }
-  .team .label::before { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
+  /* ================= team ================= */
+  .team { margin-top: 22vh; }
+  .team .head { text-align: center; margin-bottom: 9vh; }
   .people {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--pad);
+    gap: clamp(16px, 3vw, 40px);
     max-width: 760px;
     margin: 0 auto;
   }
   .photo {
+    position: relative;
     aspect-ratio: 1 / 1;
-    width: 100%;
-    background: var(--orange);
-    color: var(--cream);
+    background: var(--tone);
     display: grid;
     place-items: center;
-    font-weight: 600;
-    font-size: clamp(60px, 10vw, 150px);
-    letter-spacing: -0.04em;
     overflow: hidden;
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path 1.1s cubic-bezier(.2,.7,.1,1), transform .25s ease-out;
   }
-  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .person.in .photo { clip-path: inset(0 0 0 0); }
-  .person:nth-child(2) .photo { transition-delay: .15s, 0s; }
-  .person h3 {
-    margin-top: 22px;
+  .photo .mono {
+    font-size: clamp(26px, 3vw, 44px);
     font-weight: 600;
-    font-size: clamp(24px, 2.6vw, 38px);
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .person span { display: block; margin-top: 6px; font-size: 17px; color: var(--muted); }
-
-  /* ---------- footer ---------- */
-  footer {
-    background: var(--orange);
-    color: var(--cream);
-    text-align: center;
-    padding: 9vh var(--pad);
-  }
-  footer .big {
-    font-weight: 600;
-    font-size: clamp(28px, 6vw, 90px);
-    line-height: 1;
     letter-spacing: -0.03em;
-    white-space: nowrap;
+    color: rgba(28, 27, 24, .2);
   }
+  .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .9s var(--ease);
+  }
+  .person:hover .photo img { transform: scale(1.03); }
+  figcaption { margin-top: 18px; text-align: center; }
+  figcaption strong {
+    display: block;
+    font-size: clamp(19px, 1.8vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  figcaption span { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
 
-  .fade { opacity: 0; transform: translateY(24px); transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.1,1); }
-  .fade.in { opacity: 1; transform: none; }
+  /* ================= footer ================= */
+  footer { padding: 0 var(--pad); margin-top: 22vh; overflow: hidden; }
+  .foot-row {
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .mark {
+    margin-top: 5vh;
+    padding-bottom: 3vh;
+    font-weight: 600;
+    font-size: calc((100vw - 2 * var(--pad)) / 3.86);
+    line-height: .8;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .mark span { display: inline-block; transition: transform .6s var(--ease); }
+  .mark span:hover { transform: translateY(-7%); }
+  .mark .a { color: var(--orange); }
 
-  @media (max-width: 700px) {
+  /* ================= small screens ================= */
+  @media (max-width: 760px) {
     :root { --pad: 20px; }
-    .row { grid-template-columns: 44px 1fr; }
-    .people { gap: 16px; }
-    .person span { font-size: 15px; }
+    .services .head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 8vh; }
+    .steps { grid-template-columns: 1fr; gap: 44px 0; padding-left: 34px; }
+    .track { top: 6px; bottom: 6px; left: 5px; right: auto; width: 1px; height: auto; }
+    .fill { transform-origin: center top; transform: scaleY(var(--t)); }
+    .step { padding-top: 0; }
+    .dot { left: -34px; top: 1px; }
+    .team, footer { margin-top: 16vh; }
+    .foot-row span:last-child { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    h1 .line { transform: none !important; }
-    .photo { clip-path: none; }
-    .fade { opacity: 1; transform: none; }
-    .row { --r: 1 !important; }
+    h1 .l1, h1 .l2 { transform: none !important; }
+    .rv { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -181,74 +237,97 @@
     </h1>
   </div>
 
-  <section class="services" id="services">
-    <div class="label fade">Services</div>
+  <section class="services">
+    <div class="head">
+      <p class="label rv">Services</p>
+      <p class="intro rv" style="--i:1">We take prior authorization off your team's plate, from the first request to the final answer.</p>
+    </div>
 
-    <div class="row">
-      <div class="n">01</div>
-      <h2>Prior auth submission</h2>
-      <p>We prepare and send each request to the payer, complete and correct, so your staff gets their time back.</p>
-    </div>
-    <div class="row">
-      <div class="n">02</div>
-      <h2>Status tracking</h2>
-      <p>We follow every request through to a decision, so nothing sits in a queue waiting for someone to notice.</p>
-    </div>
-    <div class="row">
-      <div class="n">03</div>
-      <h2>Denials and appeals</h2>
-      <p>When a request is denied, we build the case and file the appeal.</p>
-    </div>
-    <div class="row">
-      <div class="n">04</div>
-      <h2>Payer requirements</h2>
-      <p>We check each payer's criteria up front, so requests go in right the first time.</p>
+    <div class="steps" id="steps">
+      <div class="track" aria-hidden="true"><div class="fill"></div></div>
+
+      <article class="step rv" style="--i:0">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="n">01</span>
+        <h3>Payer requirements</h3>
+        <p>We check each payer's criteria before anything is sent, so requests go in complete.</p>
+      </article>
+      <article class="step rv" style="--i:1">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="n">02</span>
+        <h3>Submission</h3>
+        <p>We prepare and file every request with the notes and codes the payer asks for.</p>
+      </article>
+      <article class="step rv" style="--i:2">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="n">03</span>
+        <h3>Tracking</h3>
+        <p>We follow each request to a decision and chase it the moment it stalls.</p>
+      </article>
+      <article class="step rv" style="--i:3">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="n">04</span>
+        <h3>Appeals</h3>
+        <p>When a request is denied, we build the case and file the appeal.</p>
+      </article>
     </div>
   </section>
 
-  <section class="team" id="team">
-    <div class="label fade">Our team</div>
+  <section class="team">
+    <div class="head">
+      <p class="label rv">Our team</p>
+    </div>
 
     <div class="people">
-      <!-- To add a photo, put an image in this folder and replace the initials with:
-           <img src="atharva.jpg" alt="Atharva Agaskar">  (square crops look best) -->
-      <div class="person">
-        <div class="photo" aria-hidden="true">AA</div>
-        <h3>Atharva Agaskar</h3>
-        <span>Co-founder</span>
-      </div>
-      <div class="person">
-        <div class="photo" aria-hidden="true">PC</div>
-        <h3>Paul Chandeysson</h3>
-        <span>Co-founder</span>
-      </div>
+      <!-- Photos: drop a square image in this folder and add it inside .photo, e.g.
+           <img src="atharva.jpg" alt="Atharva Agaskar"> -->
+      <figure class="person rv" style="--i:0">
+        <div class="photo"><span class="mono" aria-hidden="true">AA</span></div>
+        <figcaption><strong>Atharva Agaskar</strong><span>Co-founder</span></figcaption>
+      </figure>
+      <figure class="person rv" style="--i:1">
+        <div class="photo"><span class="mono" aria-hidden="true">PC</span></div>
+        <figcaption><strong>Paul Chandeysson</strong><span>Co-founder</span></figcaption>
+      </figure>
     </div>
   </section>
 
   <footer>
-    <div class="big">&copy; 2026 insurauth</div>
+    <div class="foot-row">
+      <span>&copy; 2026 insurauth</span>
+      <span>Accelerating prior authorization</span>
+    </div>
+    <div class="mark" aria-label="insurauth"><span>i</span><span>n</span><span>s</span><span>u</span><span>r</span><span class="a">a</span><span class="a">u</span><span class="a">t</span><span class="a">h</span></div>
   </footer>
 
 <script>
 (function () {
   var hero = document.getElementById('hero');
-  var rows = [].slice.call(document.querySelectorAll('.row'));
+  var steps = document.getElementById('steps');
+  var items = [].slice.call(steps.querySelectorAll('.step'));
+  var narrow = window.matchMedia('(max-width: 760px)');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ticking = false;
+
+  function clamp(v) { return Math.min(1, Math.max(0, v)); }
 
   function frame() {
     ticking = false;
     var vh = window.innerHeight;
 
-    // headline lines drift apart as the hero scrolls away
-    var p = Math.min(1, Math.max(0, window.scrollY / vh));
-    hero.style.setProperty('--p', p.toFixed(4));
+    // hero lines drift apart as it scrolls away
+    hero.style.setProperty('--p', clamp(window.scrollY / vh).toFixed(4));
 
-    // each service fills in left to right as it travels up the screen
-    rows.forEach(function (r) {
-      var b = r.getBoundingClientRect();
-      var c = b.top + b.height / 2;
-      var t = (vh * 0.88 - c) / (vh * 0.4);
-      r.style.setProperty('--r', Math.min(1, Math.max(0, t)).toFixed(3));
+    // services: an orange line runs through the steps as you scroll
+    var b = steps.getBoundingClientRect();
+    var t = reduced ? 1 : narrow.matches
+      ? clamp((vh * 0.62 - b.top) / b.height)
+      : clamp((vh * 0.85 - b.top) / (vh * 0.42));
+    steps.style.setProperty('--t', t.toFixed(4));
+
+    items.forEach(function (el) {
+      var pos = narrow.matches ? el.offsetTop / b.height : el.offsetLeft / b.width;
+      el.classList.toggle('on', t > 0.01 && t >= pos);
     });
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
@@ -258,18 +337,8 @@
 
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.25 });
-  document.querySelectorAll('.fade, .person').forEach(function (el) { io.observe(el); });
-
-  // photos tilt slightly toward the pointer
-  document.querySelectorAll('.photo').forEach(function (ph) {
-    ph.addEventListener('mousemove', function (e) {
-      var b = ph.getBoundingClientRect();
-      var x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-      ph.style.transform = 'perspective(700px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg)';
-    });
-    ph.addEventListener('mouseleave', function () { ph.style.transform = ''; });
-  });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
