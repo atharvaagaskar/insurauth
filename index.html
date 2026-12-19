@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="header.css">
 <style>
   :root {
     --cream: #f4f0e6;
@@ -231,6 +232,15 @@
 </head>
 <body>
 
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="insurauth home">insur<span>auth</span></a>
+    <nav aria-label="Main">
+      <a href="solutions.html">Solutions</a>
+      <a href="about.html">About</a>
+      <a class="cta" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
   <div class="hero" id="hero">
     <h1>
       <span class="mask"><span class="line l1">Accelerating prior</span></span>
@@ -304,6 +314,7 @@
 <script>
 (function () {
   var hero = document.getElementById('hero');
+  var header = document.getElementById('siteHeader');
   var steps = document.getElementById('steps');
   var items = [].slice.call(steps.querySelectorAll('.step'));
   var narrow = window.matchMedia('(max-width: 760px)');
@@ -318,6 +329,9 @@
 
     // hero lines drift apart as it scrolls away
     hero.style.setProperty('--p', clamp(window.scrollY / vh).toFixed(4));
+
+    // header slides in once the first section has been scrolled past
+    header.classList.toggle('show', window.scrollY > hero.offsetHeight - 40);
 
     // services: an orange line runs through the steps as you scroll
     var b = steps.getBoundingClientRect();

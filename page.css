@@ -1,0 +1,79 @@
+/* Base styles for the inner pages (about, solutions, contact). */
+:root {
+  --cream: #f4f0e6;
+  --tone: #e9e2d1;
+  --ink: #1c1b18;
+  --orange: #b8431f;
+  --muted: #6b675d;
+  --rule: rgba(28, 27, 24, .14);
+  --pad: 40px;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--cream); }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1;
+  padding: calc(64px + 14vh) var(--pad) 14vh;
+}
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 22px;
+}
+.page-title {
+  font-size: clamp(52px, 10vw, 150px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  animation: rise .9s var(--ease) both;
+}
+.page-title span { color: var(--orange); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+footer { padding: 0 var(--pad); overflow: hidden; }
+.foot-row {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.mark {
+  margin-top: 5vh;
+  padding-bottom: 3vh;
+  font-weight: 600;
+  font-size: calc((100vw - 2 * var(--pad)) / 3.86);
+  line-height: .8;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  user-select: none;
+}
+.mark span { display: inline-block; transition: transform .6s var(--ease); }
+.mark span:hover { transform: translateY(-7%); }
+.mark .a { color: var(--orange); }
+
+@media (max-width: 760px) {
+  :root { --pad: 20px; }
+  main { padding-top: calc(56px + 10vh); }
+  .foot-row span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
